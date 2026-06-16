@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor One</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f0;
+      --text: #1a1a1a;
+      --text-secondary: #6b6b65;
+      --text-tertiary: #9a9a94;
+      --border: rgba(0,0,0,0.12);
+      --border-secondary: rgba(0,0,0,0.22);
+      --teal-50: #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-600: #0F6E56;
+      --teal-800: #085041;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1a;
+        --bg-secondary: #252522;
+        --text: #f0f0ec;
+        --text-secondary: #a0a09a;
+        --text-tertiary: #6a6a64;
+        --border: rgba(255,255,255,0.12);
+        --border-secondary: rgba(255,255,255,0.22);
+        --teal-50: #04342C;
+        --teal-100: #085041;
+        --teal-600: #5DCAA5;
+        --teal-800: #9FE1CB;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-secondary);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--teal-50);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      border: 0.5px solid var(--border);
+    }
+
+    .header-text h1 {
+      font-size: 18px; font-weight: 500;
+      color: var(--text);
+    }
+    .header-text p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #1D9E75; display: inline-block; margin-right: 6px;
+    }
+
+    .chat-area {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      min-height: 340px;
+      max-height: 420px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .msg {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .msg.user { flex-direction: row-reverse; }
+
+    .msg-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .bubble {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      border: 0.5px solid var(--border);
+      background: var(--bg-secondary);
+    }
+    .msg.user .bubble {
+      background: var(--teal-50);
+      border-color: var(--teal-100);
+      color: var(--teal-800);
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 0.75rem;
+    }
+    .suggestion-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border-secondary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .suggestion-btn:hover {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border-secondary);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    #user-input {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-secondary);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    #user-input:focus {
+      border-color: #1D9E75;
+      box-shadow: 0 0 0 2px rgba(29,158,117,0.15);
+    }
+    #user-input::placeholder { color: var(--text-tertiary); }
+
+    #send-btn {
+      padding: 10px 18px;
+      background: #1D9E75;
+      color: #E1F5EE;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      font-family: inherit;
+    }
+    #send-btn:hover { opacity: 0.85; }
+    #send-btn:active { transform: scale(0.98); }
+
+    .disclaimer {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    .typing { display: flex; gap: 4px; padding: 12px 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); animation: bounce 1.2s infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,60%,100% { transform: none; } 30% { transform: translateY(-5px); } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="avatar" aria-hidden="true">🩺</div>
+      <div class="header-text">
+        <h1>Doctor One</h1>
+        <p><span class="status-dot"></span>Available now &nbsp;·&nbsp; Specialist in silly questions</p>
+      </div>
+    </div>
+
+    <div class="chat-area" id="chat">
+      <div class="msg">
+        <div class="msg-avatar" aria-hidden="true">🩺</div>
+        <div class="bubble">
+          Ah, welcome to my office! I'm Doctor One — purveyor of medical wisdom, questionable diagnoses, and highly dramatic prognoses. What seems to be the trouble today? 🧐<br><br>
+          <em>(For entertainment only. Please see a real doctor for real problems.)</em>
+        </div>
+      </div>
+    </div>
+
+    <div class="suggestions" id="suggestions">
+      <button class="suggestion-btn" onclick="askQuestion('Why do I get hiccups?')">Why do I get hiccups?</button>
+      <button class="suggestion-btn" onclick="askQuestion('Is it bad to crack my knuckles?')">Is cracking knuckles bad?</button>
+      <button class="suggestion-btn" onclick="askQuestion('Why do I yawn when others yawn?')">Why do I yawn contagiously?</button>
+      <button class="suggestion-btn" onclick="askQuestion('Why do my eyes water when I sneeze?')">Why do eyes water when sneezing?</button>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="user-input" placeholder="Ask Doctor One anything..." maxlength="200" />
+      <button id="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+
+    <p class="disclaimer">Doctor One is a fictional character. Not real medical advice. Please consult an actual healthcare professional for health concerns.</p>
+  </div>
+
+  <script>
+    const RESPONSES = {
+      hiccup: {
+        triggers: ['hiccup'],
+        text: "Ah, the hiccups! A most dramatic ailment. Your diaphragm — that temperamental muscle beneath your lungs — has gone into a little spasm, likely because you ate too fast, swallowed air, or laughed too hard at something mildly funny. The \"hic\" sound is your vocal cords snapping shut in protest. My prescription: hold your breath, drink water upside-down, or have someone scare you. Medical efficacy: questionable. Entertainment value: excellent. ✅"
+      },
+      knuckle: {
+        triggers: ['knuckle', 'crack', 'cracking'],
+        text: "Excellent question! The satisfying *pop* is caused by gas bubbles (mostly nitrogen) collapsing in the fluid of your joints. For decades, doctors insisted it caused arthritis — one dedicated researcher even cracked the knuckles on only one hand for 60 YEARS to prove them wrong. (He won an Ig Nobel Prize.) Verdict: it does NOT cause arthritis. It may cause mild irritation in the people around you, but that's a social problem, not a medical one. 💅"
+      },
+      yawn: {
+        triggers: ['yawn', 'contagious'],
+        text: "Ah yes, the mysteriously contagious yawn! Scientists believe it's linked to empathy — your brain's mirror neurons pick up on someone else's yawn and say \"ooh, me too!\" Even READING the word yawn makes most people yawn. (Did you just yawn? Be honest.) Interestingly, more empathetic people tend to yawn more contagiously. So if you caught that yawn, congratulations — you're a wonderful, caring human being. My diagnosis: excessively empathetic. 🥱"
+      },
+      sneeze: {
+        triggers: ['sneeze', 'sneez'],
+        text: "The eye-watering sneeze! Your nasal passages and your eyes are connected by little drainage canals called nasolacrimal ducts. When you sneeze with tremendous force (and you do, don't you?), the pressure can push a tiny bit of fluid back up these canals, causing watery eyes. Some people also close their eyes when they sneeze — a reflex your body does without permission. Nobody knows exactly why. Your body: full of mysterious, unsolicited behavior. 🤧"
+      },
+      sleep: {
+        triggers: ['sleep', 'tired', 'insomnia', 'awake'],
+        text: "Ah, sleep! The great medical mystery! Your body needs 7–9 hours, and yet it will happily scroll social media until 2am and then blame the mattress. My diagnosis: You have a severe case of Chronic One-More-Episode Syndrome. Treatment: put the phone across the room, keep your room cool and dark, and pretend you are a Victorian child who goes to bed at dusk. Results typically seen within 3–5 business days. 😴"
+      },
+      headache: {
+        triggers: ['headache', 'head ache', 'head hurts', 'migraine'],
+        text: "A headache! The most versatile ailment in my repertoire. Possible causes: dehydration (have you had water today, or just coffee?), stress, tension in your neck and shoulders, too much screen time, not enough sleep, or — my personal favorite to diagnose — a severe case of Being A Human. First prescription: drink a large glass of water. Second prescription: step outside for 10 minutes. If this cures you, you were simply dehydrated and you owe me a co-pay. 💊"
+      },
+      stomach: {
+        triggers: ['stomach', 'belly', 'gut', 'bloat', 'nausea', 'digest'],
+        text: "The stomach! A most opinionated organ. It will happily demolish an entire pizza at 11pm, then complain dramatically about a single salad at noon. Your gut contains more neurons than your spinal cord — scientists call it your 'second brain.' This means your stomach is technically thinking. What is it thinking about? Probably whatever you ate in 2019. My prescription: smaller meals, chew more, and stop eating while stressed. Your gut knows when you're lying. 🫃"
+      },
+      fever: {
+        triggers: ['fever', 'temperature', 'hot', 'chills'],
+        text: "A fever! Your immune system has declared WAR and turned up the thermostat to make germs uncomfortable. Clever, really — your body is basically a biological sauna. A mild fever (under 38.5°C/101.3°F) is often helpful and your body is doing the right thing. Stay hydrated, rest, and let the battle rage. If it goes high or lasts more than a few days, please see an ACTUAL doctor, not a whimsical one on the internet. I have limitations. 🌡️"
+      },
+      default: [
+        "Fascinating! I've consulted my 400-page medical textbook (mostly pictures) and here is my diagnosis: your body is doing exactly what bodies do — which is deeply confusing things for no clear reason. The human form is 60% water and 100% inexplicable. My prescription: stay hydrated, sleep more, worry less, and eat a vegetable occasionally. If symptoms persist... see a real doctor. I'm mostly decorative. 🩺",
+        "Ah, an excellent question from a clearly very intelligent patient! My extensive training (which I definitely completed) suggests this is a classic case of Being Alive. The symptoms you describe are entirely consistent with having a body, which, as you know, comes with absolutely no warranty and a very confusing instruction manual. I recommend: water, sleep, fresh air, and mild optimism. 💊",
+        "I've seen exactly 0 cases of this in my career and also infinitely many. The human body is a remarkable machine that frequently beeps, gurgles, and makes unscheduled stops. What you're experiencing is almost certainly normal, potentially interesting, and best described to a real physician with actual qualifications. My diagnosis: you're curious, which is a very healthy trait. 🔬",
+        "Incredible! I'm scribbling furiously in my notepad as you speak. Based on absolutely rigorous analysis, I can confirm you have a severe case of Having Questions About Your Body, which afflicts approximately 8 billion people worldwide. The prognosis is excellent. Treatment: eat well, move around, hydrate, sleep. If you need a second opinion, I'll give you the same one. 📋"
+      ]
+    };
+
+    let defaultIdx = 0;
+
+    function getResponse(text) {
+      const lower = text.toLowerCase();
+      for (const key in RESPONSES) {
+        if (key === 'default') continue;
+        if (RESPONSES[key].triggers.some(t => lower.includes(t))) {
+          return RESPONSES[key].text;
+        }
+      }
+      const arr = RESPONSES.default;
+      return arr[defaultIdx++ % arr.length];
+    }
+
+    function addMsg(text, isUser) {
+      const chat = document.getElementById('chat');
+      const div = document.createElement('div');
+      div.className = 'msg' + (isUser ? ' user' : '');
+      div.innerHTML = '<div class="msg-avatar" aria-hidden="true">' + (isUser ? '👤' : '🩺') + '</div><div class="bubble">' + text + '</div>';
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function showTyping() {
+      const chat = document.getElementById('chat');
+      const div = document.createElement('div');
+      div.className = 'msg'; div.id = 'typing-indicator';
+      div.innerHTML = '<div class="msg-avatar" aria-hidden="true">🩺</div><div class="bubble typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+      return div;
+    }
+
+    function askQuestion(q) {
+      document.getElementById('user-input').value = q;
+      sendMessage();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      document.getElementById('suggestions').style.display = 'none';
+      addMsg(text, true);
+      const typing = showTyping();
+      const delay = 900 + Math.random() * 600;
+      setTimeout(() => {
+        typing.remove();
+        addMsg(getResponse(text), false);
+      }, delay);
+    }
+
+    document.getElementById('user-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
